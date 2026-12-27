@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facebook leads not syncing to CRM — fix checklist + free leak check | LeadHisaab (Lead Hisab)</title>
+<meta name="description" content="Meta/Facebook Instant Form leads not reaching your CRM? Honest fix checklist: Leads Access, token expiry, edited form = new Form ID, Zapier/Pabbly auto-off, 90-day deletion — plus a free browser check to prove which paid leads are missing. LeadHisaab: har paid lead ka hisaab.">
+<meta name="keywords" content="Facebook leads not syncing, Meta leads not reaching CRM, lead ads CRM sync fix, Leads Access, LeadHisaab, Lead Hisab">
+<style>
+:root{--bg:#0b1220;--card:#121c30;--ink:#eef3ff;--mut:#9fb0cc;--acc:#ffb020;--ok:#2ee6a8;--line:#243355}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+.logo{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
+h1{font-size:clamp(28px,5.5vw,42px);line-height:1.12}h2{margin-top:34px}
+.mut{color:var(--mut)}a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+ol li,ul li{margin:10px 0}.cta{display:block;background:var(--acc);color:#1a1200;font-weight:800;text-align:center;padding:15px;border-radius:12px;text-decoration:none;margin:18px 0}
+.warn{border-left:4px solid var(--acc);padding:6px 14px;background:#171207}
+</style>
+</head>
+<body><div class="wrap">
+<div class="logo">LeadHisaab · Lead Hisab</div>
+<h1>Facebook leads not syncing to your CRM?</h1>
+<p class="mut">Har paid lead ka hisaab — pehle leak band karo, phir proof nikalo. This checklist covers the documented causes, in the order worth checking. Most fixes are free and take minutes in Meta settings.</p>
+
+<a class="cta" href="index.html#check">Free leak check: prove which leads are missing →</a>
+
+<h2>Fix checklist</h2>
+<ol>
+<li><b>Leads Access permission.</b> In Business Settings → Integrations → Leads Access, confirm your CRM / Zapier / Pabbly app is assigned to the Page and the specific lead form. A new Page admin or a removed app silently stops delivery — Ads Manager still counts the leads.</li>
+<li><b>Token tied to a person who left.</b> Many syncs authenticate as one employee's personal profile. When that person leaves or their password/session resets, the token dies and leads stop. Reconnect using a system user / business asset where your tool supports it.</li>
+<li><b>Edited form = new Form ID.</b> Editing a live Instant Form creates a new form version/ID. Your CRM or automation may still be listening to the old form. Re-select the current form in your sync tool after every form edit.</li>
+<li><b>Automation switched itself off.</b> Zapier/Make/Pabbly scenarios pause after repeated errors or plan limits. Check the automation's history for the exact date leads stopped — that date is your leak window.</li>
+<li><b>CRM-side rejection.</b> Duplicate rules, mandatory fields, or a phone-format validation in the CRM can reject valid leads. Check the CRM's import/error log, not just the lead list.</li>
+<li><b>Reconnect and resync.</b> Disconnect and reconnect the Meta integration in your CRM/sync tool, re-approve Leads Access, then submit a test lead from Meta's Lead Ads Testing Tool and watch it land before declaring it fixed.</li>
+</ol>
+
+<div class="warn"><p><b>90-day cliff:</b> Meta keeps Instant Form leads downloadable for about 90 days, then deletes them. Ads Manager may still show the count after the people are gone. Export your leads monthly even if sync looks healthy — and export <i>now</i> for any leak window you find.</p></div>
+
+<h2>After the fix: hisaab milao</h2>
+<p>Fixing sync stops tomorrow's leak. It does not tell you what last month cost. Download the Meta lead rows (Leads Center → form → Download) and your CRM export for the same period, then reconcile them:</p>
+<ul>
+<li><b>Missing</b> — paid leads in Meta, absent from CRM. Call/WhatsApp these first; they are cold but already paid for.</li>
+<li><b>Duplicates</b> — same person submitted twice; count once when reporting to the client.</li>
+<li><b>Junk/test</b> — dummy numbers and test names. Expect a small slice: in one published analysis of 1,655 Delhi NCR real-estate leads, junk-looking names were ~1% and repeats ~4%.</li>
+</ul>
+<a class="cta" href="index.html#check">Run the free check in your browser — nothing uploaded →</a>
+<p class="mut">LeadHisaab is independent verification, not a CRM and not a sync tool: it proves whether your CRM, agency or sync delivered every paid lead. Found a case it gets wrong? Open an issue or send a pull request.</p>
+<p><a href="index.html">← LeadHisaab home</a></p>
+</div></body>
+</html>

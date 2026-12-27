@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# Never commit real lead data
+*-leads.csv
+real-*.csv
+private/

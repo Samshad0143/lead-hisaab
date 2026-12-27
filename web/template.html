@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadHisaab (Lead Hisab) — har paid lead ka hisaab | Prove every Meta lead reached your CRM</title>
+<meta name="description" content="LeadHisaab (Lead Hisab) is a free open-source verification tool: reconcile Meta/Facebook lead ads CSV vs your CRM CSV to prove every paid lead arrived — missing, duplicates, junk, WhatsApp queue. 100% in your browser, nothing uploaded. Not a CRM, not accounting.">
+<meta name="keywords" content="LeadHisaab, Lead Hisab, lead hisaab, Meta leads not syncing, Facebook leads missing CRM, lead reconciliation, prove leads reached CRM, har paid lead ka hisaab">
+<meta property="og:title" content="LeadHisaab — har paid lead ka hisaab">
+<meta property="og:description" content="Prove every Meta lead reached your CRM. Free, open source, runs entirely in your browser.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0b1220;--card:#121c30;--card2:#0f1830;--ink:#eef3ff;--mut:#9fb0cc;--acc:#ffb020;--ok:#2ee6a8;--bad:#ff6b6b;--line:#243355;--r:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2f5e,var(--bg));color:var(--ink);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+header{padding:28px 0 8px}.logo{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}
+h1 .hl{color:var(--acc)} .sub{color:var(--mut);font-size:18px;max-width:640px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
+.pill b{color:var(--ok)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0}
+h2{margin:0 0 6px;font-size:23px}h3{margin:18px 0 6px}.mut{color:var(--mut)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=file],input[type=text],input[type=url],textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:13px}
+button{background:var(--acc);color:#1a1200;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:active{transform:scale(.99)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat{background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:30px;font-weight:900}.stat .l{color:var(--mut);font-size:13px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;word-break:break-word}
+a{color:var(--acc)} .row{display:flex;gap:10px;flex-wrap:wrap}.row button{width:auto;flex:1;min-width:150px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
+.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.check .ic{font-weight:900}
+footer{color:var(--mut);font-size:14px;margin-top:36px}
+#report{background:#fff;color:#111;border-radius:12px;padding:22px;margin-top:14px}
+#report h3{margin-top:0}#report table td,#report table th{border-color:#ddd}
+@media print{body{background:#fff}.wrap>*{display:none}#reportCard{display:block!important;border:0}#reportCard button,#reportCard h2,#reportCard .mut{display:none}}
+</style>
+<script type="application/ld+json">
+{"@type":"SoftwareApplication","name":"LeadHisaab","alternateName":"Lead Hisab","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Har paid lead ka hisaab — prove every Meta lead reached your CRM. Free open-source CSV reconciliation in your browser."}
+</script>
+</head>
+<body><div class="wrap">
+<header>
+<div class="logo">LeadHisaab · Lead Hisab</div>
+<h1>Har paid lead ka <span class="hl">hisaab.</span></h1>
+<p class="sub">Prove every Meta lead reached your CRM. Agency bol rahi hai 100 leads, CRM mein 93 hain? Upload both CSVs and see exactly which paid leads are missing, duplicated or junk — with names and WhatsApp links.</p>
+<div class="pills"><span class="pill"><b>100% browser</b> · nothing uploaded</span><span class="pill">Free &amp; open source (MIT)</span><span class="pill">Works offline</span><span class="pill">Not a CRM · not accounting · independent verification</span></div>
+<p class="mut small">Facebook leads not syncing at all? Start with the <a href="guide.html">fix checklist + free leak check</a>.</p>
+</header>
+
+<section class="card" id="check">
+<h2>1 · Hisaab milao — Meta vs CRM</h2>
+<p class="mut">Meta file: Leads Center / Ads Manager lead export. CRM file: any CRM export with a phone/mobile column. Matching is by normalised Indian mobile number only — names never merge two people.</p>
+<div class="grid">
+<div><label for="metaFile">Meta leads CSV</label><input type="file" id="metaFile" accept=".csv,text/csv"></div>
+<div><label for="crmFile">CRM leads CSV</label><input type="file" id="crmFile" accept=".csv,text/csv"></div>
+</div>
+<button id="runBtn">Hisaab milao →</button>
+<button class="sec" id="demoBtn">▶ Try sample demo (invented data)</button>
+<p class="small mut" id="fileNote">Your files never leave this device. This page makes no network calls with your data — disconnect Wi-Fi and it still works.</p>
+<div id="results" hidden>
+<div class="stats" id="stats"></div>
+<div id="missingBox"></div>
+<div id="junkBox"></div>
+<div class="row">
+<button class="sec" id="dlMissing">⬇ Missing CSV</button>
+<button class="sec" id="dlDup">⬇ Duplicates CSV</button>
+<button class="sec" id="dlJunk">⬇ Junk CSV</button>
+</div>
+</div>
+</section>
+
+<section class="card" id="reportCard">
+<h2>2 · Client report — agency ke liye proof</h2>
+<p class="mut">Run the check above, add client + period, then print/save as PDF or copy the WhatsApp-ready summary. This is the one page you send when the client asks “lead mila kya?”</p>
+<div class="grid">
+<div><label for="clientName">Client / project name</label><input type="text" id="clientName" placeholder="e.g. Skyline Residences, Gurgaon"></div>
+<div><label for="period">Period</label><input type="text" id="period" placeholder="e.g. 1–27 Dec 2026"></div>
+</div>
+<button id="reportBtn">Report banao</button>
+<div id="report" hidden></div>
+<div class="row">
+<button class="sec" id="copyWa">📋 Copy WhatsApp summary</button>
+<button class="sec" id="printBtn">🖨 Print / save PDF</button>
+</div>
+<p class="small mut" id="copyNote"></p>
+</section>
+
+<section class="card">
+<h2>3 · Landing page audit</h2>
+<p class="mut"><b>Paste HTML (recommended):</b> open your landing page → View Source → copy all → paste here. Pixel, Lead event, form, phone validation, WhatsApp, UTM capture — 12 checks.</p>
+<label for="htmlPaste">Landing page HTML</label>
+<textarea id="htmlPaste" placeholder="Paste page source here…"></textarea>
+<button id="auditBtn">Audit karo</button>
+<h3>Or try a URL</h3>
+<p class="mut small">Honest note: most sites block other pages from reading them (CORS), so URL mode often fails even when the page is fine. If it fails, use paste-HTML above — that always works.</p>
+<label for="urlInput">Landing page URL</label>
+<input type="url" id="urlInput" placeholder="https://your-landing-page.in">
+<button class="sec" id="urlBtn">Fetch &amp; audit URL</button>
+<div id="auditOut"></div>
+</section>
+
+<section class="card">
+<h2>Honest numbers, pehle din se</h2>
+<p>Most Meta leads are real people. In one published analysis of 1,655 Delhi NCR real-estate Instant Form leads, junk-looking names were ~1% and repeat submissions ~4% — not the “70–85% junk” some vendors claim. LeadHisaab flags that small slice, but its real job is the expensive one: paid leads that never reached the CRM at all, which Meta deletes after 90 days.</p>
+<p class="mut">It cannot judge lead quality, intent, or whether someone will pick up the phone. It proves delivery — nothing more, nothing less.</p>
+</section>
+
+<section class="card">
+<h2>FAQ</h2>
+<details><summary>Is my lead data uploaded anywhere?</summary><p>No. Everything runs in this page on your device. There is no server, no account, no analytics in the tool. Save this page and use it offline.</p></details>
+<details><summary>Which Meta CSV should I download?</summary><p>Leads Center export gives you the actual lead rows (name, phone, form answers — note custom-question answers can be dropped in some exports). Ads Manager shows counts, not people. For hisaab, you need rows: Leads Center → your form → Download. Meta deletes leads after 90 days, so export monthly.</p></details>
+<details><summary>Which CRM export works?</summary><p>Any CSV with a phone/mobile/WhatsApp column — Sell.Do, LeadSquared, HubSpot, Zoho, Google Sheets, even Excel saved as CSV. Export the same date range as the Meta file.</p></details>
+<details><summary>Why phone-number matching only?</summary><p>Names repeat and emails get typed wrong. Merging on similarity creates false “matched” verdicts — the one error an accountability tool must never make. +91, 0-prefix, spaces and dashes are normalised first.</p></details>
+<details><summary>Is this a CRM or accounting software?</summary><p>Neither. LeadHisaab (Lead Hisab) is independent verification: it checks whether your CRM, agency or sync tool delivered every paid lead. It does not capture, route or store leads.</p></details>
+<details><summary>Found a case it gets wrong?</summary><p>Open an issue or send a pull request on the GitHub repo — a redacted CSV pair that reproduces it is gold.</p></details>
+</section>
+
+<footer>
+<p><b>LeadHisaab — har paid lead ka hisaab.</b> Free &amp; open source under MIT, by Sam. Found a case it gets wrong? Open an issue or send a pull request.</p>
+</footer>
+</div>
+
+<script>
+/*__CORE_JS__*/
+</script>
+<script>
+(function(){
+'use strict';
+var C=window.LeadHisaab,last=null,lastReport=null;
+var SAMPLE_META=__SAMPLE_META__,SAMPLE_CRM=__SAMPLE_CRM__;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function readFile(input){return new Promise(function(res,rej){var f=input.files&&input.files[0];if(!f)return rej(new Error('Choose both CSV files first — or tap the sample demo.'));var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=rej;r.readAsText(f)})}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function render(r){
+  last=r;var t=r.totals;$('results').hidden=false;
+  $('stats').innerHTML=
+   stat(t.meta,'Meta leads','')+stat(t.matched,'Reached CRM ✓','ok')+
+   stat(t.missing,'Missing ✗','bad')+stat(t.duplicates,'Duplicates','warn')+
+   stat(t.junk,'Junk / test','warn')+stat(t.crmOnly,'CRM-only','');
+  var h='<h3 class="'+(t.missing?'bad':'ok')+'">'+(t.missing?t.missing+' paid leads Meta mein hain, CRM mein NAHI':'Hisaab mil gaya — no missing leads in these files ✓')+'</h3>';
+  if(t.missing){h+='<table><tr><th>Name</th><th>Phone</th><th>WhatsApp</th></tr>'+r.missing.map(function(m){
+    return '<tr><td>'+esc(m.lead.name)+'</td><td>'+esc(m.lead.phone.e164)+'</td><td><a target="_blank" rel="noopener" href="https://wa.me/91'+m.lead.phone.national+'">Chat →</a></td></tr>'}).join('')+'</table>'}
+  $('missingBox').innerHTML=h;
+  var j='';
+  if(t.junk){j='<h3>Junk / test rows ('+t.junk+')</h3><table><tr><th>Name</th><th>Phone (raw)</th><th>Why flagged</th></tr>'+
+    r.junk.map(function(x){return '<tr><td>'+esc(x.lead.name||'(blank)')+'</td><td>'+esc(x.lead.phoneRaw)+'</td><td>'+esc(x.lead.reasons.join('; '))+'</td></tr>'}).join('')+'</table>'}
+  if(t.duplicates){j+='<p class="mut">'+t.duplicates+' duplicate submission(s) — same person, counted once. Download the duplicates CSV for the list.</p>'}
+  $('junkBox').innerHTML=j;
+  $('results').scrollIntoView({behavior:'smooth'});
+}
+function stat(n,l,cls){return '<div class="stat"><div class="n '+cls+'">'+n+'</div><div class="l">'+l+'</div></div>'}
+function run(metaText,crmText){
+  var meta=C.parseCSV(metaText).records,crm=C.parseCSV(crmText).records;
+  if(!meta.length||!crm.length){alert('One of the files has no data rows. Check you exported lead rows, not a summary.');return}
+  render(C.reconcile(meta,crm));
+}
+$('runBtn').onclick=function(){Promise.all([readFile($('metaFile')),readFile($('crmFile'))]).then(function(a){run(a[0],a[1])}).catch(function(e){alert(e.message)})};
+$('demoBtn').onclick=function(){run(SAMPLE_META,SAMPLE_CRM);$('fileNote').textContent='Sample demo: invented real-estate dataset with planted missing/duplicate/junk rows. Your own files work the same way.'};
+$('dlMissing').onclick=function(){if(last)download('leadhisaab-missing.csv',C.missingCSV(last))};
+$('dlDup').onclick=function(){if(last)download('leadhisaab-duplicates.csv',C.duplicatesCSV(last))};
+$('dlJunk').onclick=function(){if(last)download('leadhisaab-junk.csv',C.junkCSV(last))};
+$('reportBtn').onclick=function(){
+  if(!last){alert('Pehle hisaab milao (step 1) — phir report banegi.');return}
+  lastReport=C.buildReport(last,{client:$('clientName').value.trim(),period:$('period').value.trim()});
+  var t=last.totals,r=$('report');r.hidden=false;
+  r.innerHTML='<h3>LeadHisaab — har paid lead ka hisaab</h3>'+
+   (lastReport.client?'<p><b>Client:</b> '+esc(lastReport.client)+'</p>':'')+
+   (lastReport.period?'<p><b>Period:</b> '+esc(lastReport.period)+'</p>':'')+
+   '<table><tr><th>Check</th><th>Count</th></tr>'+
+   '<tr><td>Meta leads checked</td><td>'+t.meta+'</td></tr>'+
+   '<tr><td>Reached CRM</td><td>'+t.matched+' ('+lastReport.matchedPct+'% of valid unique)</td></tr>'+
+   '<tr><td><b>Missing from CRM</b></td><td><b>'+t.missing+' ('+lastReport.missingPct+'%)</b></td></tr>'+
+   '<tr><td>Duplicate submissions</td><td>'+t.duplicates+'</td></tr>'+
+   '<tr><td>Junk / test rows</td><td>'+t.junk+'</td></tr></table>'+
+   (t.missing?'<h4>Missing leads</h4><table><tr><th>Name</th><th>Phone</th></tr>'+last.missing.map(function(m){return '<tr><td>'+esc(m.lead.name)+'</td><td>'+esc(m.lead.phone.e164)+'</td></tr>'}).join('')+'</table>'
+             :'<p><b>No missing leads found in this pair of files. Hisaab mil gaya.</b></p>')+
+   '<p style="color:#555;font-size:13px">Checked locally with LeadHisaab (open source). No lead data was uploaded. Matching by normalised mobile number only.</p>';
+  r.scrollIntoView({behavior:'smooth'});
+};
+$('copyWa').onclick=function(){
+  if(!lastReport){alert('Pehle report banao.');return}
+  var done=function(){$('copyNote').textContent='Copied ✓ — paste it into WhatsApp.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport.whatsappText).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=lastReport.whatsappText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){$('copyNote').textContent=lastReport.whatsappText}ta.remove()}
+};
+$('printBtn').onclick=function(){if(!lastReport){alert('Pehle report banao.');return}window.print()};
+function renderAudit(a){
+  $('auditOut').innerHTML='<div class="stats">'+stat(a.score+'/100','Landing score',a.score>=80?'ok':a.score>=50?'warn':'bad')+stat(a.passed+'/'+a.total,'Checks passed','')+'</div>'+
+   a.checks.map(function(c){return '<div class="check"><div class="ic '+(c.pass?'ok':'bad')+'">'+(c.pass?'✓':'✗')+'</div><div><b>'+esc(c.label)+'</b><br><span class="mut">'+esc(c.evidence)+'</span>'+(c.pass?'':'<br>Fix: '+esc(c.fix))+'</div></div>'}).join('');
+}
+$('auditBtn').onclick=function(){var h=$('htmlPaste').value.trim();if(!h){alert('Paste the page HTML first.');return}renderAudit(C.auditHTML(h,''))};
+$('urlBtn').onclick=function(){
+  var u=$('urlInput').value.trim();if(!u){alert('Enter a URL first.');return}
+  $('auditOut').innerHTML='<p class="mut">Fetching…</p>';
+  fetch(u).then(function(r){return r.text()}).then(function(h){renderAudit(C.auditHTML(h,u))})
+  .catch(function(){$('auditOut').innerHTML='<p class="warn"><b>URL mode blocked (CORS) — ye normal hai.</b> The site refused to let this page read it. Use paste-HTML above: open the page, View Source, copy, paste. That always works and stays on your device.</p>'});
+};
+})();
+</script>
+</body>
+</html>

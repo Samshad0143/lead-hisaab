@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadHisaab (Lead Hisab) — har paid lead ka hisaab | Prove every Meta lead reached your CRM</title>
+<meta name="description" content="LeadHisaab (Lead Hisab) is a free open-source verification tool: reconcile Meta/Facebook lead ads CSV vs your CRM CSV to prove every paid lead arrived — missing, duplicates, junk, WhatsApp queue. 100% in your browser, nothing uploaded. Not a CRM, not accounting.">
+<meta name="keywords" content="LeadHisaab, Lead Hisab, lead hisaab, Meta leads not syncing, Facebook leads missing CRM, lead reconciliation, prove leads reached CRM, har paid lead ka hisaab">
+<meta property="og:title" content="LeadHisaab — har paid lead ka hisaab">
+<meta property="og:description" content="Prove every Meta lead reached your CRM. Free, open source, runs entirely in your browser.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0b1220;--card:#121c30;--card2:#0f1830;--ink:#eef3ff;--mut:#9fb0cc;--acc:#ffb020;--ok:#2ee6a8;--bad:#ff6b6b;--line:#243355;--r:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2f5e,var(--bg));color:var(--ink);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+header{padding:28px 0 8px}.logo{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}
+h1 .hl{color:var(--acc)} .sub{color:var(--mut);font-size:18px;max-width:640px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
+.pill b{color:var(--ok)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0}
+h2{margin:0 0 6px;font-size:23px}h3{margin:18px 0 6px}.mut{color:var(--mut)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=file],input[type=text],input[type=url],textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:13px}
+button{background:var(--acc);color:#1a1200;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:active{transform:scale(.99)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat{background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:30px;font-weight:900}.stat .l{color:var(--mut);font-size:13px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;word-break:break-word}
+a{color:var(--acc)} .row{display:flex;gap:10px;flex-wrap:wrap}.row button{width:auto;flex:1;min-width:150px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
+.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.check .ic{font-weight:900}
+footer{color:var(--mut);font-size:14px;margin-top:36px}
+#report{background:#fff;color:#111;border-radius:12px;padding:22px;margin-top:14px}
+#report h3{margin-top:0}#report table td,#report table th{border-color:#ddd}
+@media print{body{background:#fff}.wrap>*{display:none}#reportCard{display:block!important;border:0}#reportCard button,#reportCard h2,#reportCard .mut{display:none}}
+</style>
+<script type="application/ld+json">
+{"@type":"SoftwareApplication","name":"LeadHisaab","alternateName":"Lead Hisab","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Har paid lead ka hisaab — prove every Meta lead reached your CRM. Free open-source CSV reconciliation in your browser."}
+</script>
+</head>
+<body><div class="wrap">
+<header>
+<div class="logo">LeadHisaab · Lead Hisab</div>
+<h1>Har paid lead ka <span class="hl">hisaab.</span></h1>
+<p class="sub">Prove every Meta lead reached your CRM. Agency bol rahi hai 100 leads, CRM mein 93 hain? Upload both CSVs and see exactly which paid leads are missing, duplicated or junk — with names and WhatsApp links.</p>
+<div class="pills"><span class="pill"><b>100% browser</b> · nothing uploaded</span><span class="pill">Free &amp; open source (MIT)</span><span class="pill">Works offline</span><span class="pill">Not a CRM · not accounting · independent verification</span></div>
+<p class="mut small">Facebook leads not syncing at all? Start with the <a href="guide.html">fix checklist + free leak check</a>.</p>
+</header>
+
+<section class="card" id="check">
+<h2>1 · Hisaab milao — Meta vs CRM</h2>
+<p class="mut">Meta file: Leads Center / Ads Manager lead export. CRM file: any CRM export with a phone/mobile column. Matching is by normalised Indian mobile number only — names never merge two people.</p>
+<div class="grid">
+<div><label for="metaFile">Meta leads CSV</label><input type="file" id="metaFile" accept=".csv,text/csv"></div>
+<div><label for="crmFile">CRM leads CSV</label><input type="file" id="crmFile" accept=".csv,text/csv"></div>
+</div>
+<button id="runBtn">Hisaab milao →</button>
+<button class="sec" id="demoBtn">▶ Try sample demo (invented data)</button>
+<p class="small mut" id="fileNote">Your files never leave this device. This page makes no network calls with your data — disconnect Wi-Fi and it still works.</p>
+<div id="results" hidden>
+<div class="stats" id="stats"></div>
+<div id="missingBox"></div>
+<div id="junkBox"></div>
+<div class="row">
+<button class="sec" id="dlMissing">⬇ Missing CSV</button>
+<button class="sec" id="dlDup">⬇ Duplicates CSV</button>
+<button class="sec" id="dlJunk">⬇ Junk CSV</button>
+</div>
+</div>
+</section>
+
+<section class="card" id="reportCard">
+<h2>2 · Client report — agency ke liye proof</h2>
+<p class="mut">Run the check above, add client + period, then print/save as PDF or copy the WhatsApp-ready summary. This is the one page you send when the client asks “lead mila kya?”</p>
+<div class="grid">
+<div><label for="clientName">Client / project name</label><input type="text" id="clientName" placeholder="e.g. Skyline Residences, Gurgaon"></div>
+<div><label for="period">Period</label><input type="text" id="period" placeholder="e.g. 1–27 Dec 2026"></div>
+</div>
+<button id="reportBtn">Report banao</button>
+<div id="report" hidden></div>
+<div class="row">
+<button class="sec" id="copyWa">📋 Copy WhatsApp summary</button>
+<button class="sec" id="printBtn">🖨 Print / save PDF</button>
+</div>
+<p class="small mut" id="copyNote"></p>
+</section>
+
+<section class="card">
+<h2>3 · Landing page audit</h2>
+<p class="mut"><b>Paste HTML (recommended):</b> open your landing page → View Source → copy all → paste here. Pixel, Lead event, form, phone validation, WhatsApp, UTM capture — 12 checks.</p>
+<label for="htmlPaste">Landing page HTML</label>
+<textarea id="htmlPaste" placeholder="Paste page source here…"></textarea>
+<button id="auditBtn">Audit karo</button>
+<h3>Or try a URL</h3>
+<p class="mut small">Honest note: most sites block other pages from reading them (CORS), so URL mode often fails even when the page is fine. If it fails, use paste-HTML above — that always works.</p>
+<label for="urlInput">Landing page URL</label>
+<input type="url" id="urlInput" placeholder="https://your-landing-page.in">
+<button class="sec" id="urlBtn">Fetch &amp; audit URL</button>
+<div id="auditOut"></div>
+</section>
+
+<section class="card">
+<h2>Honest numbers, pehle din se</h2>
+<p>Most Meta leads are real people. In one published analysis of 1,655 Delhi NCR real-estate Instant Form leads, junk-looking names were ~1% and repeat submissions ~4% — not the “70–85% junk” some vendors claim. LeadHisaab flags that small slice, but its real job is the expensive one: paid leads that never reached the CRM at all, which Meta deletes after 90 days.</p>
+<p class="mut">It cannot judge lead quality, intent, or whether someone will pick up the phone. It proves delivery — nothing more, nothing less.</p>
+</section>
+
+<section class="card">
+<h2>FAQ</h2>
+<details><summary>Is my lead data uploaded anywhere?</summary><p>No. Everything runs in this page on your device. There is no server, no account, no analytics in the tool. Save this page and use it offline.</p></details>
+<details><summary>Which Meta CSV should I download?</summary><p>Leads Center export gives you the actual lead rows (name, phone, form answers — note custom-question answers can be dropped in some exports). Ads Manager shows counts, not people. For hisaab, you need rows: Leads Center → your form → Download. Meta deletes leads after 90 days, so export monthly.</p></details>
+<details><summary>Which CRM export works?</summary><p>Any CSV with a phone/mobile/WhatsApp column — Sell.Do, LeadSquared, HubSpot, Zoho, Google Sheets, even Excel saved as CSV. Export the same date range as the Meta file.</p></details>
+<details><summary>Why phone-number matching only?</summary><p>Names repeat and emails get typed wrong. Merging on similarity creates false “matched” verdicts — the one error an accountability tool must never make. +91, 0-prefix, spaces and dashes are normalised first.</p></details>
+<details><summary>Is this a CRM or accounting software?</summary><p>Neither. LeadHisaab (Lead Hisab) is independent verification: it checks whether your CRM, agency or sync tool delivered every paid lead. It does not capture, route or store leads.</p></details>
+<details><summary>Found a case it gets wrong?</summary><p>Open an issue or send a pull request on the GitHub repo — a redacted CSV pair that reproduces it is gold.</p></details>
+</section>
+
+<footer>
+<p><b>LeadHisaab — har paid lead ka hisaab.</b> Free &amp; open source under MIT, by Sam. Found a case it gets wrong? Open an issue or send a pull request.</p>
+</footer>
+</div>
+
+<script>
+// LeadHisaab core — har paid lead ka hisaab. Independent verification:
+// prove every Meta lead reached your CRM. Pure logic, no network, no DOM.
+// Works in browser + Node. Identity = normalised phone only.
+// By Sam. MIT.
+(function (root) {
+  'use strict';
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cur = '', q = false;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    const clean = rows.filter(r => r.some(v => String(v).trim() !== ''));
+    if (!clean.length) return { headers: [], records: [] };
+    const headers = clean[0].map(h => String(h).trim());
+    const records = clean.slice(1).map(r => {
+      const o = {}; headers.forEach((h, i) => o[h] = (r[i] == null ? '' : String(r[i]).trim())); return o;
+    });
+    return { headers, records };
+  }
+
+  function pickField(record, patterns) {
+    for (const k of Object.keys(record)) {
+      const lk = k.toLowerCase();
+      if (patterns.some(p => lk.includes(p))) return record[k];
+    }
+    return '';
+  }
+
+  // India-first phone normalisation. Returns {ok, e164, national, reason}
+  function normalizePhone(raw) {
+    if (raw == null) return { ok: false, reason: 'missing phone' };
+    let s = String(raw).trim();
+    if (!s) return { ok: false, reason: 'missing phone' };
+    // Excel scientific notation guard
+    if (/e\+?\d/i.test(s)) return { ok: false, reason: 'phone mangled by spreadsheet (scientific notation)' };
+    let d = s.replace(/[^\d]/g, '');
+    if (d.startsWith('0091')) d = d.slice(4);
+    else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    if (d.length !== 10) return { ok: false, reason: 'not a 10-digit Indian mobile (' + d.length + ' digits)' };
+    if (!/^[6-9]/.test(d)) return { ok: false, reason: 'Indian mobile must start 6-9' };
+    if (/^(\d)\1{9}$/.test(d)) return { ok: false, reason: 'repeated-digit dummy number' };
+    if (d === '1234567890' || d === '9876543210') return { ok: false, reason: 'sequence dummy number' };
+    return { ok: true, e164: '+91' + d, national: d };
+  }
+
+  const JUNK_NAME = /(^|\b)(test|testing|demo|sample|asdf|qwerty|fake|dummy)(\b|$)|^(abc|xyz|na|n\/a|none|unknown|user|lead|name|xxx+|\.+|-+)$/i;
+  const JUNK_EMAIL = /(test|example|demo|fake|asdf|qwerty|@mailinator\.|@tempmail|@10minutemail|@guerrillamail)/i;
+
+  function classifyLead(rec) {
+    const name = pickField(rec, ['full_name', 'full name', 'name', 'lead name', 'customer']);
+    const phoneRaw = pickField(rec, ['phone', 'mobile', 'whatsapp', 'contact', 'number']);
+    const email = pickField(rec, ['email', 'e-mail']);
+    const phone = normalizePhone(phoneRaw);
+    const reasons = [];
+    if (!phone.ok) reasons.push(phone.reason);
+    if (!name || JUNK_NAME.test(name.trim())) reasons.push('junk/test name: "' + (name || '(blank)') + '"');
+    if (email && JUNK_EMAIL.test(email)) reasons.push('junk/test email');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) reasons.push('invalid email format');
+    return { name, phoneRaw, email, phone, junk: reasons.length > 0, reasons, raw: rec };
+  }
+
+  // Reconcile Meta leads vs CRM leads. Identity = normalised phone ONLY
+  // (name/email similarity never merges — zero false merges by design).
+  function reconcile(metaRecords, crmRecords) {
+    const meta = metaRecords.map(classifyLead);
+    const crm = crmRecords.map(classifyLead);
+    const crmPhones = new Map();
+    crm.forEach(l => { if (l.phone.ok && !crmPhones.has(l.phone.national)) crmPhones.set(l.phone.national, l); });
+
+    const seen = new Map(); const missing = [], duplicates = [], junk = [], matched = [];
+    meta.forEach((l, i) => {
+      if (l.junk) { junk.push({ index: i, lead: l }); return; }
+      const key = l.phone.national;
+      if (seen.has(key)) { duplicates.push({ index: i, lead: l, firstIndex: seen.get(key) }); return; }
+      seen.set(key, i);
+      if (crmPhones.has(key)) matched.push({ index: i, lead: l });
+      else missing.push({ index: i, lead: l });
+    });
+    // CRM-only (in CRM, not in Meta) — informational
+    const metaPhones = new Set(meta.filter(l => l.phone.ok).map(l => l.phone.national));
+    const crmOnly = crm.filter(l => l.phone.ok && !metaPhones.has(l.phone.national));
+    const whatsappQueue = missing.map(m => ({
+      name: m.lead.name, phone: m.lead.phone.e164,
+      waLink: 'https://wa.me/91' + m.lead.phone.national
+    }));
+    return {
+      totals: { meta: meta.length, crm: crm.length, matched: matched.length,
+        missing: missing.length, duplicates: duplicates.length, junk: junk.length, crmOnly: crmOnly.length },
+      missing, duplicates, junk, matched, crmOnly, whatsappQueue
+    };
+  }
+
+  // ---- Landing page auditor (works on HTML text; fetch handled by UI) ----
+  function auditHTML(html, url) {
+    html = String(html || '');
+    const low = html.toLowerCase();
+    const checks = [];
+    const add = (id, label, pass, evidence, fix, weight) =>
+      checks.push({ id, label, pass: !!pass, evidence, fix, weight: weight || 1 });
+
+    const hasPixel = /fbq\s*\(|connect\.facebook\.net|facebook\.com\/tr\?/.test(low);
+    add('meta-pixel', 'Meta Pixel installed', hasPixel,
+      hasPixel ? 'fbq / facebook.net found in page code' : 'No fbq() or connect.facebook.net found',
+      'Add Meta Pixel base code in <head> on every page, then verify in Events Manager > Test Events.', 3);
+    const hasLeadEvent = /fbq\s*\(\s*['"]track['"]\s*,\s*['"](lead|complete_registration|submit_application)['"]/.test(low);
+    add('lead-event', 'Lead conversion event fires', hasLeadEvent,
+      hasLeadEvent ? "fbq('track','Lead') found" : 'No Lead/CompleteRegistration event found — ads optimise blind',
+      "Fire fbq('track','Lead') only AFTER successful form submit (thank-you page / success callback), never on button click.", 3);
+    const hasGTM = /googletagmanager\.com\/(gtm|gtag)/.test(low);
+    add('gtm', 'Google Tag Manager / gtag', hasGTM,
+      hasGTM ? 'googletagmanager.com found' : 'No GTM/gtag found',
+      'Install GTM so tags can be managed without code changes.', 1);
+    const hasForm = /<form[\s>]/.test(low);
+    add('form', 'Lead form present', hasForm,
+      hasForm ? '<form> found' : 'No <form> found — where do leads go?',
+      'Add a short form (name + phone + one qualifier). Long forms kill mobile conversion.', 2);
+    const telInput = /type\s*=\s*["']tel["']|inputmode\s*=\s*["']tel["']|name\s*=\s*["'][^"']*(phone|mobile|whatsapp)[^"']*["']/.test(low);
+    add('phone-field', 'Phone field with tel keyboard', telInput,
+      telInput ? 'tel-type / phone-named input found' : 'No tel input found — mobile users get full keyboard, more typos',
+      'Use <input type="tel" inputmode="tel" autocomplete="tel"> and validate 10-digit 6-9 numbers before submit.', 2);
+    const phoneValidation = /(pattern\s*=|maxlength\s*=\s*["']?1[0-3]|validate|6-9|\\d\{10\})/.test(low);
+    add('phone-validation', 'Phone validation hint', phoneValidation,
+      phoneValidation ? 'pattern/maxlength/validation code found' : 'No phone validation seen — junk numbers will enter CRM',
+      'Validate Indian mobile (10 digits, starts 6-9) on submit; reject dummy/repeated numbers.', 1);
+    const wa = /wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//.test(low);
+    add('whatsapp', 'WhatsApp click-to-chat', wa,
+      wa ? 'wa.me / WhatsApp link found' : 'No WhatsApp link — India buyers prefer WhatsApp over forms',
+      'Add wa.me/<number>?text= prefilled link; track its click as a Contact event.', 2);
+    const telLink = /href\s*=\s*["']tel:/.test(low);
+    add('call-link', 'Tap-to-call link', telLink,
+      telLink ? 'tel: link found' : 'No tel: link found',
+      'Add tap-to-call button for mobile visitors.', 1);
+    const utm = /utm_|gclid|fbclid/.test(low);
+    add('utm', 'UTM / click-id capture', utm,
+      utm ? 'utm/gclid/fbclid handling found' : 'No UTM capture seen — you cannot prove which ad made which lead',
+      'Capture utm_source/medium/campaign + fbclid into hidden form fields and store with the lead.', 2);
+    const thankYou = /(thank|success|dhanyavaad|shukriya)/.test(low);
+    add('thankyou', 'Thank-you / success state', thankYou,
+      thankYou ? 'Thank-you/success text found' : 'No success state seen — users re-submit, duplicates follow',
+      'Show a clear success message and disable the button after submit to stop duplicates.', 1);
+    const viewport = /name\s*=\s*["']viewport["']/.test(low);
+    add('viewport', 'Mobile viewport meta', viewport,
+      viewport ? 'viewport meta found' : 'No viewport meta — page will zoom out on phones',
+      'Add <meta name="viewport" content="width=device-width, initial-scale=1">.', 1);
+    const https = !url || /^https:\/\//i.test(url);
+    add('https', 'HTTPS', https,
+      https ? 'Served over HTTPS' : 'Not HTTPS — browsers warn, Pixel events can break',
+      'Move landing page to HTTPS with a valid certificate.', 1);
+
+    const totalW = checks.reduce((s, c) => s + c.weight, 0);
+    const gotW = checks.reduce((s, c) => s + (c.pass ? c.weight : 0), 0);
+    const score = Math.round(100 * gotW / totalW);
+    return { score, checks, passed: checks.filter(c => c.pass).length, total: checks.length };
+  }
+
+
+  // ---- Client report artifact (pure text/data; UI renders printable view) ----
+  function pct(n, d) { return d ? Math.round(1000 * n / d) / 10 : 0; }
+  function buildReport(result, meta) {
+    meta = meta || {};
+    const t = result.totals;
+    const valid = t.matched + t.missing;
+    const lines = [];
+    lines.push('LeadHisaab — har paid lead ka hisaab');
+    if (meta.client) lines.push('Client: ' + meta.client);
+    if (meta.period) lines.push('Period: ' + meta.period);
+    lines.push('Meta leads checked: ' + t.meta + ' | CRM records: ' + t.crm);
+    lines.push('Reached CRM (matched): ' + t.matched + ' (' + pct(t.matched, valid) + '% of valid unique leads)');
+    lines.push('Missing from CRM: ' + t.missing + ' (' + pct(t.missing, valid) + '%)');
+    lines.push('Duplicate submissions: ' + t.duplicates);
+    lines.push('Junk/test rows: ' + t.junk);
+    if (t.missing) {
+      lines.push('', 'Missing leads (call/WhatsApp these first):');
+      result.missing.forEach(m => lines.push('- ' + (m.lead.name || '(no name)') + ' ' + m.lead.phone.e164 + ' ' + 'https://wa.me/91' + m.lead.phone.national));
+    } else lines.push('', 'No missing leads found in this pair of files. Hisaab mil gaya.');
+    lines.push('', 'Checked locally with LeadHisaab (open source). No lead data was uploaded.');
+    return { totals: t, validUnique: valid, matchedPct: pct(t.matched, valid),
+      missingPct: pct(t.missing, valid), client: meta.client || '', period: meta.period || '',
+      whatsappText: lines.join('\n') };
+  }
+  function toCSV(headers, rows) {
+    const esc = v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return [headers.join(',')].concat(rows.map(r => r.map(esc).join(','))).join('\n') + '\n';
+  }
+  function missingCSV(result) {
+    return toCSV(['name','phone','whatsapp_link'],
+      result.missing.map(m => [m.lead.name, m.lead.phone.e164, 'https://wa.me/91' + m.lead.phone.national]));
+  }
+  function junkCSV(result) {
+    return toCSV(['name','phone_raw','email','reasons'],
+      result.junk.map(j => [j.lead.name, j.lead.phoneRaw, j.lead.email, j.lead.reasons.join('; ')]));
+  }
+  function duplicatesCSV(result) {
+    return toCSV(['name','phone','first_row_index'],
+      result.duplicates.map(d => [d.lead.name, d.lead.phone.e164, d.firstIndex]));
+  }
+
+  const api = { parseCSV, normalizePhone, classifyLead, reconcile, auditHTML, buildReport, toCSV, missingCSV, junkCSV, duplicatesCSV };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.LeadHisaab = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+'use strict';
+var C=window.LeadHisaab,last=null,lastReport=null;
+var SAMPLE_META="created_time,full_name,phone_number,email,campaign_name\n2026-12-25T10:05:00+0530,Rajat Yadav,+91 68323 78155,rajat.yadav98@gmail.com,LeadGen_Dec\n2026-12-26T11:03:00+0530,Aarav Rastogi,+91 74873 64382,aarav.rastogi92@gmail.com,LeadGen_Dec\n2026-12-24T10:18:00+0530,Simran Khanna,09591755747,simran.khanna25@gmail.com,LeadGen_Dec\n2026-12-22T10:09:00+0530,Shreya Sharma,+91 73635 61502,shreya.sharma9@gmail.com,LeadGen_Dec\n2026-12-24T10:39:00+0530,Sneha Sethi,69685-18494,sneha.sethi77@gmail.com,LeadGen_Dec\n2026-12-22T10:02:00+0530,Aarav Rastogi,08295938216,aarav.rastogi97@gmail.com,LeadGen_Dec\n2026-12-26T12:03:00+0530,Rahul,+91 1234567890,rahul@gmail.com,LeadGen_Dec\n2026-12-23T10:17:00+0530,Karan Sethi,+91 98171 24975,karan.sethi92@gmail.com,LeadGen_Dec\n2026-12-25T10:33:00+0530,Kavita Rastogi,+91 71962 37434,kavita.rastogi60@gmail.com,LeadGen_Dec\n2026-12-20T10:28:00+0530,Shreya Malhotra,8511172608,shreya.malhotra72@gmail.com,LeadGen_Dec\n2026-12-26T11:00:00+0530,Anjali Chopra,08910866702,anjali.chopra46@gmail.com,LeadGen_Dec\n2026-12-26T12:00:00+0530,Test Lead,9876543210,test@example.com,LeadGen_Dec\n2026-12-21T10:08:00+0530,Anjali Chopra,8910866702,anjali.chopra46@gmail.com,LeadGen_Dec\n2026-12-26T10:20:00+0530,Meera Sharma,7187800734,meera.sharma13@gmail.com,LeadGen_Dec\n2026-12-25T10:19:00+0530,Sanjay Arora,73514-42674,sanjay.arora54@gmail.com,LeadGen_Dec\n2026-12-20T10:00:00+0530,Deepak Rastogi,8431148545,deepak.rastogi52@gmail.com,LeadGen_Dec\n2026-12-21T10:29:00+0530,Aarav Sharma,+91 74870 47178,aarav.sharma89@gmail.com,LeadGen_Dec\n2026-12-26T12:01:00+0530,asdf,12345,asdf@mailinator.com,LeadGen_Dec\n2026-12-22T10:16:00+0530,Sneha Tiwari,9751391902,sneha.tiwari7@gmail.com,LeadGen_Dec\n2026-12-25T10:12:00+0530,Nikhil Tiwari,6317999136,nikhil.tiwari41@gmail.com,LeadGen_Dec\n2026-12-24T10:11:00+0530,Aarav Rastogi,74873-64382,aarav.rastogi92@gmail.com,LeadGen_Dec\n2026-12-24T10:25:00+0530,Pooja Mehta,+91 92575 43954,pooja.mehta25@gmail.com,LeadGen_Dec\n2026-12-20T10:07:00+0530,Ananya Grover,64378-81090,ananya.grover48@gmail.com,LeadGen_Dec\n2026-12-26T10:27:00+0530,Aditya Malhotra,61263-24786,aditya.malhotra43@gmail.com,LeadGen_Dec\n2026-12-22T10:37:00+0530,Varun Rastogi,+91 67142 24978,varun.rastogi77@gmail.com,LeadGen_Dec\n2026-12-26T11:01:00+0530,Shreya Sharma,73635-61502,shreya.sharma9@gmail.com,LeadGen_Dec\n2026-12-26T12:02:00+0530,Demo User,5555555555,demo@test.com,LeadGen_Dec\n2026-12-24T10:32:00+0530,Simran Khanna,8392287307,simran.khanna71@gmail.com,LeadGen_Dec\n2026-12-23T10:38:00+0530,Manish Agarwal,09669817370,manish.agarwal54@gmail.com,LeadGen_Dec\n2026-12-20T10:35:00+0530,Simran Sethi,70115-76887,simran.sethi52@gmail.com,LeadGen_Dec\n2026-12-21T10:01:00+0530,Rohan Arora,+91 77191 96607,rohan.arora45@gmail.com,LeadGen_Dec\n2026-12-26T10:34:00+0530,Sanjay Chawla,09076793144,sanjay.chawla95@gmail.com,LeadGen_Dec\n2026-12-26T12:04:00+0530,,98abc,,LeadGen_Dec\n2026-12-20T10:21:00+0530,Ananya Kapoor,+91 74896 94480,ananya.kapoor23@gmail.com,LeadGen_Dec\n2026-12-21T10:36:00+0530,Arjun Kumar,7417467080,arjun.kumar71@gmail.com,LeadGen_Dec\n2026-12-20T10:14:00+0530,Naina Verma,09903483189,naina.verma70@gmail.com,LeadGen_Dec\n2026-12-23T10:03:00+0530,Rahul Verma,62724-80207,rahul.verma20@gmail.com,LeadGen_Dec\n2026-12-22T10:30:00+0530,Aditya Khanna,09965583040,aditya.khanna88@gmail.com,LeadGen_Dec\n2026-12-24T10:04:00+0530,Vikram Grover,9147750524,vikram.grover23@gmail.com,LeadGen_Dec\n2026-12-23T10:10:00+0530,Divya Gupta,08327971395,divya.gupta36@gmail.com,LeadGen_Dec\n2026-12-23T10:24:00+0530,Ananya Mehta,7922084705,ananya.mehta90@gmail.com,LeadGen_Dec\n2026-12-26T11:02:00+0530,Divya Gupta,8327971395,divya.gupta36@gmail.com,LeadGen_Dec\n2026-12-26T10:13:00+0530,Rahul Verma,+91 71615 32802,rahul.verma57@gmail.com,LeadGen_Dec\n2026-12-21T10:22:00+0530,Deepak Verma,09113852103,deepak.verma4@gmail.com,LeadGen_Dec\n2026-12-26T10:06:00+0530,Vihaan Singh,08144814774,vihaan.singh66@gmail.com,LeadGen_Dec\n2026-12-25T10:26:00+0530,Varun Kumar,09821666965,varun.kumar56@gmail.com,LeadGen_Dec\n2026-12-21T10:15:00+0530,Varun Agarwal,85836-32053,varun.agarwal67@gmail.com,LeadGen_Dec\n2026-12-22T10:23:00+0530,Karan Khanna,87506-18054,karan.khanna87@gmail.com,LeadGen_Dec\n2026-12-23T10:31:00+0530,Sanjay Agarwal,66286-03868,sanjay.agarwal6@gmail.com,LeadGen_Dec\n",SAMPLE_CRM="Name,Mobile,Email,Stage\nAnjali Chopra,+91 89108 66702,anjali.chopra46@gmail.com,New\nShreya Sharma,07363561502,shreya.sharma9@gmail.com,New\nDivya Gupta,83279-71395,divya.gupta36@gmail.com,New\nAarav Rastogi,7487364382,aarav.rastogi92@gmail.com,New\nNikhil Tiwari,+91 63179 99136,nikhil.tiwari41@gmail.com,New\nRahul Verma,07161532802,rahul.verma57@gmail.com,New\nNaina Verma,99034-83189,naina.verma70@gmail.com,New\nVarun Agarwal,8583632053,varun.agarwal67@gmail.com,New\nSneha Tiwari,+91 97513 91902,sneha.tiwari7@gmail.com,New\nKaran Sethi,09817124975,karan.sethi92@gmail.com,New\nSimran Khanna,95917-55747,simran.khanna25@gmail.com,New\nSanjay Arora,7351442674,sanjay.arora54@gmail.com,New\nMeera Sharma,+91 71878 00734,meera.sharma13@gmail.com,New\nAnanya Kapoor,07489694480,ananya.kapoor23@gmail.com,New\nDeepak Verma,91138-52103,deepak.verma4@gmail.com,New\nKaran Khanna,8750618054,karan.khanna87@gmail.com,New\nAnanya Mehta,+91 79220 84705,ananya.mehta90@gmail.com,New\nPooja Mehta,09257543954,pooja.mehta25@gmail.com,New\nVarun Kumar,98216-66965,varun.kumar56@gmail.com,New\nAditya Malhotra,6126324786,aditya.malhotra43@gmail.com,New\nShreya Malhotra,+91 85111 72608,shreya.malhotra72@gmail.com,New\nAarav Sharma,07487047178,aarav.sharma89@gmail.com,New\nAditya Khanna,99655-83040,aditya.khanna88@gmail.com,New\nSanjay Agarwal,6628603868,sanjay.agarwal6@gmail.com,New\nSimran Khanna,+91 83922 87307,simran.khanna71@gmail.com,New\nKavita Rastogi,07196237434,kavita.rastogi60@gmail.com,New\nSanjay Chawla,90767-93144,sanjay.chawla95@gmail.com,New\nSimran Sethi,7011576887,simran.sethi52@gmail.com,New\nArjun Kumar,+91 74174 67080,arjun.kumar71@gmail.com,New\nVarun Rastogi,06714224978,varun.rastogi77@gmail.com,New\nManish Agarwal,96698-17370,manish.agarwal54@gmail.com,New\nSneha Sethi,6968518494,sneha.sethi77@gmail.com,New\nManish Rastogi,6511677322,manish.rastogi9@gmail.com,Walk-in\nRitu Khanna,7029348982,ritu.khanna25@gmail.com,Walk-in\n";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function readFile(input){return new Promise(function(res,rej){var f=input.files&&input.files[0];if(!f)return rej(new Error('Choose both CSV files first — or tap the sample demo.'));var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=rej;r.readAsText(f)})}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function render(r){
+  last=r;var t=r.totals;$('results').hidden=false;
+  $('stats').innerHTML=
+   stat(t.meta,'Meta leads','')+stat(t.matched,'Reached CRM ✓','ok')+
+   stat(t.missing,'Missing ✗','bad')+stat(t.duplicates,'Duplicates','warn')+
+   stat(t.junk,'Junk / test','warn')+stat(t.crmOnly,'CRM-only','');
+  var h='<h3 class="'+(t.missing?'bad':'ok')+'">'+(t.missing?t.missing+' paid leads Meta mein hain, CRM mein NAHI':'Hisaab mil gaya — no missing leads in these files ✓')+'</h3>';
+  if(t.missing){h+='<table><tr><th>Name</th><th>Phone</th><th>WhatsApp</th></tr>'+r.missing.map(function(m){
+    return '<tr><td>'+esc(m.lead.name)+'</td><td>'+esc(m.lead.phone.e164)+'</td><td><a target="_blank" rel="noopener" href="https://wa.me/91'+m.lead.phone.national+'">Chat →</a></td></tr>'}).join('')+'</table>'}
+  $('missingBox').innerHTML=h;
+  var j='';
+  if(t.junk){j='<h3>Junk / test rows ('+t.junk+')</h3><table><tr><th>Name</th><th>Phone (raw)</th><th>Why flagged</th></tr>'+
+    r.junk.map(function(x){return '<tr><td>'+esc(x.lead.name||'(blank)')+'</td><td>'+esc(x.lead.phoneRaw)+'</td><td>'+esc(x.lead.reasons.join('; '))+'</td></tr>'}).join('')+'</table>'}
+  if(t.duplicates){j+='<p class="mut">'+t.duplicates+' duplicate submission(s) — same person, counted once. Download the duplicates CSV for the list.</p>'}
+  $('junkBox').innerHTML=j;
+  $('results').scrollIntoView({behavior:'smooth'});
+}
+function stat(n,l,cls){return '<div class="stat"><div class="n '+cls+'">'+n+'</div><div class="l">'+l+'</div></div>'}
+function run(metaText,crmText){
+  var meta=C.parseCSV(metaText).records,crm=C.parseCSV(crmText).records;
+  if(!meta.length||!crm.length){alert('One of the files has no data rows. Check you exported lead rows, not a summary.');return}
+  render(C.reconcile(meta,crm));
+}
+$('runBtn').onclick=function(){Promise.all([readFile($('metaFile')),readFile($('crmFile'))]).then(function(a){run(a[0],a[1])}).catch(function(e){alert(e.message)})};
+$('demoBtn').onclick=function(){run(SAMPLE_META,SAMPLE_CRM);$('fileNote').textContent='Sample demo: invented real-estate dataset with planted missing/duplicate/junk rows. Your own files work the same way.'};
+$('dlMissing').onclick=function(){if(last)download('leadhisaab-missing.csv',C.missingCSV(last))};
+$('dlDup').onclick=function(){if(last)download('leadhisaab-duplicates.csv',C.duplicatesCSV(last))};
+$('dlJunk').onclick=function(){if(last)download('leadhisaab-junk.csv',C.junkCSV(last))};
+$('reportBtn').onclick=function(){
+  if(!last){alert('Pehle hisaab milao (step 1) — phir report banegi.');return}
+  lastReport=C.buildReport(last,{client:$('clientName').value.trim(),period:$('period').value.trim()});
+  var t=last.totals,r=$('report');r.hidden=false;
+  r.innerHTML='<h3>LeadHisaab — har paid lead ka hisaab</h3>'+
+   (lastReport.client?'<p><b>Client:</b> '+esc(lastReport.client)+'</p>':'')+
+   (lastReport.period?'<p><b>Period:</b> '+esc(lastReport.period)+'</p>':'')+
+   '<table><tr><th>Check</th><th>Count</th></tr>'+
+   '<tr><td>Meta leads checked</td><td>'+t.meta+'</td></tr>'+
+   '<tr><td>Reached CRM</td><td>'+t.matched+' ('+lastReport.matchedPct+'% of valid unique)</td></tr>'+
+   '<tr><td><b>Missing from CRM</b></td><td><b>'+t.missing+' ('+lastReport.missingPct+'%)</b></td></tr>'+
+   '<tr><td>Duplicate submissions</td><td>'+t.duplicates+'</td></tr>'+
+   '<tr><td>Junk / test rows</td><td>'+t.junk+'</td></tr></table>'+
+   (t.missing?'<h4>Missing leads</h4><table><tr><th>Name</th><th>Phone</th></tr>'+last.missing.map(function(m){return '<tr><td>'+esc(m.lead.name)+'</td><td>'+esc(m.lead.phone.e164)+'</td></tr>'}).join('')+'</table>'
+             :'<p><b>No missing leads found in this pair of files. Hisaab mil gaya.</b></p>')+
+   '<p style="color:#555;font-size:13px">Checked locally with LeadHisaab (open source). No lead data was uploaded. Matching by normalised mobile number only.</p>';
+  r.scrollIntoView({behavior:'smooth'});
+};
+$('copyWa').onclick=function(){
+  if(!lastReport){alert('Pehle report banao.');return}
+  var done=function(){$('copyNote').textContent='Copied ✓ — paste it into WhatsApp.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport.whatsappText).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=lastReport.whatsappText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){$('copyNote').textContent=lastReport.whatsappText}ta.remove()}
+};
+$('printBtn').onclick=function(){if(!lastReport){alert('Pehle report banao.');return}window.print()};
+function renderAudit(a){
+  $('auditOut').innerHTML='<div class="stats">'+stat(a.score+'/100','Landing score',a.score>=80?'ok':a.score>=50?'warn':'bad')+stat(a.passed+'/'+a.total,'Checks passed','')+'</div>'+
+   a.checks.map(function(c){return '<div class="check"><div class="ic '+(c.pass?'ok':'bad')+'">'+(c.pass?'✓':'✗')+'</div><div><b>'+esc(c.label)+'</b><br><span class="mut">'+esc(c.evidence)+'</span>'+(c.pass?'':'<br>Fix: '+esc(c.fix))+'</div></div>'}).join('');
+}
+$('auditBtn').onclick=function(){var h=$('htmlPaste').value.trim();if(!h){alert('Paste the page HTML first.');return}renderAudit(C.auditHTML(h,''))};
+$('urlBtn').onclick=function(){
+  var u=$('urlInput').value.trim();if(!u){alert('Enter a URL first.');return}
+  $('auditOut').innerHTML='<p class="mut">Fetching…</p>';
+  fetch(u).then(function(r){return r.text()}).then(function(h){renderAudit(C.auditHTML(h,u))})
+  .catch(function(){$('auditOut').innerHTML='<p class="warn"><b>URL mode blocked (CORS) — ye normal hai.</b> The site refused to let this page read it. Use paste-HTML above: open the page, View Source, copy, paste. That always works and stays on your device.</p>'});
+};
+})();
+</script>
+</body>
+</html>
