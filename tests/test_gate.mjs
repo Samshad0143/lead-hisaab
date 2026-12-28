@@ -57,13 +57,13 @@ const rep = core.buildReport(r1, {client:'Sample Project', period:'Dec 2026'});
 check('report totals match reconcile', rep.totals.missing===r1.totals.missing && rep.validUnique===r1.totals.matched+r1.totals.missing);
 check('report pct sums ~100', Math.abs(rep.matchedPct+rep.missingPct-100) < 0.2, `${rep.matchedPct}+${rep.missingPct}`);
 check('whatsapp text has brand+counts+wa links',
-  rep.whatsappText.includes('LeadHisaab — har paid lead ka hisaab') &&
+  rep.whatsappText.includes('LeadHisaab — every paid lead, accounted for') &&
   rep.whatsappText.includes('Missing from CRM: '+r1.totals.missing) &&
   rep.whatsappText.includes('https://wa.me/91'));
 const clean = core.buildReport(core.reconcile(
   [{full_name:'Asha Verma',phone_number:'9876543211'}],
   [{Name:'Asha Verma',Mobile:'+91 98765 43211'}]), {});
-check('clean pair report says hisaab mil gaya', clean.whatsappText.includes('Hisaab mil gaya') && clean.totals.missing===0);
+check('clean pair report says all accounted for', clean.whatsappText.includes('All accounted for') && clean.totals.missing===0);
 check('missing CSV rows = missing+header', core.missingCSV(r1).trim().split('\n').length===r1.totals.missing+1);
 check('junk CSV rows = junk+header', core.junkCSV(r1).trim().split('\n').length===r1.totals.junk+1);
 check('duplicates CSV rows = dup+header', core.duplicatesCSV(r1).trim().split('\n').length===r1.totals.duplicates+1);

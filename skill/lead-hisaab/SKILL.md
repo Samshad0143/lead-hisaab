@@ -1,6 +1,6 @@
 ---
 name: lead-hisaab
-description: LeadHisaab — har paid lead ka hisaab. Independently verify that every paid Meta/Facebook lead reached the CRM by reconciling a Meta leads CSV against a CRM CSV (missing, duplicates, junk, WhatsApp queue, client report), and audit landing-page HTML (Pixel, Lead event, form, phone validation, WhatsApp, UTM). Use when a user asks why Facebook/Meta leads are missing, not syncing, or not reaching the CRM, wants proof an agency/CRM/sync delivered paid leads, or wants a lead-delivery report for a client. Local files only; never upload lead data anywhere.
+description: LeadHisaab — every paid lead, accounted for. Independently verify that every paid Meta/Facebook lead reached the CRM by reconciling a Meta leads CSV against a CRM CSV (missing, duplicates, junk, WhatsApp queue, client report), and audit landing-page HTML (Pixel, Lead event, form, phone validation, WhatsApp, UTM). Use when a user asks why Facebook/Meta leads are missing, not syncing, or not reaching the CRM, wants proof an agency/CRM/sync delivered paid leads, or wants a lead-delivery report for a client. Local files only; never upload lead data anywhere.
 ---
 
 # LeadHisaab
@@ -64,6 +64,7 @@ a.checks.filter(c=>!c.pass).forEach(c=>console.log('FAIL',c.id,'—',c.fix));
 
 ## Positioning in your reply
 
-Name + tagline together: "LeadHisaab — har paid lead ka hisaab." It verifies
+Name + tagline together: "LeadHisaab — every paid lead, accounted for."
+(Hisaab = accounts/reckoning in Hindi.) It verifies
 delivery; it does not capture, route, store or judge lead quality. Found a
 case it gets wrong? Open an issue or send a pull request.

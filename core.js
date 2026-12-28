@@ -1,4 +1,4 @@
-// LeadHisaab core — har paid lead ka hisaab. Independent verification:
+// LeadHisaab core — every paid lead, accounted for. Independent verification:
 // prove every Meta lead reached your CRM. Pure logic, no network, no DOM.
 // Works in browser + Node. Identity = normalised phone only.
 // By Sam. MIT.
@@ -172,7 +172,7 @@
     const t = result.totals;
     const valid = t.matched + t.missing;
     const lines = [];
-    lines.push('LeadHisaab — har paid lead ka hisaab');
+    lines.push('LeadHisaab — every paid lead, accounted for');
     if (meta.client) lines.push('Client: ' + meta.client);
     if (meta.period) lines.push('Period: ' + meta.period);
     lines.push('Meta leads checked: ' + t.meta + ' | CRM records: ' + t.crm);
@@ -183,7 +183,7 @@
     if (t.missing) {
       lines.push('', 'Missing leads (call/WhatsApp these first):');
       result.missing.forEach(m => lines.push('- ' + (m.lead.name || '(no name)') + ' ' + m.lead.phone.e164 + ' ' + 'https://wa.me/91' + m.lead.phone.national));
-    } else lines.push('', 'No missing leads found in this pair of files. Hisaab mil gaya.');
+    } else lines.push('', 'No missing leads found in this pair of files. All accounted for.');
     lines.push('', 'Checked locally with LeadHisaab (open source). No lead data was uploaded.');
     return { totals: t, validUnique: valid, matchedPct: pct(t.matched, valid),
       missingPct: pct(t.missing, valid), client: meta.client || '', period: meta.period || '',

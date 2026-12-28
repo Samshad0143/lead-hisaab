@@ -3,7 +3,7 @@
 Any CRM works — LeadHisaab only needs a CSV with a phone/mobile/WhatsApp
 column. Name and email columns help you read the report.
 
-## Rules for a true hisaab
+## Rules for a true reconciliation
 
 1. **Same date range** as the Meta export. A CRM export missing last week
    manufactures fake "missing" leads.

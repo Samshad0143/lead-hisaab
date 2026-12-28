@@ -1,7 +1,7 @@
 # Exporting Meta leads correctly
 
 LeadHisaab needs **lead rows** (one row per person), not campaign counts.
-Which Meta screen you download from decides whether the hisaab is real.
+Which Meta screen you download from decides whether the reconciliation is real.
 
 ## Leads Center (use this)
 

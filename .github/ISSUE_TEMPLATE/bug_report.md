@@ -1,5 +1,5 @@
 ---
-name: Bug report / wrong hisaab
+name: Bug report / wrong result
 about: LeadHisaab got a case wrong
 labels: bug
 ---

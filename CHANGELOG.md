@@ -1,8 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- English-primary copy across web app, guide, README, docs and skill.
+  Name and meaning stay: *Hisaab* = accounts/reckoning in Hindi — every
+  paid lead accounted for. Hinglish remains in examples only.
+
 ## v0.1.0 — 2026-12-27
 
-Initial public release of **LeadHisaab — har paid lead ka hisaab**: prove
+Initial public release of **LeadHisaab — every paid lead, accounted for**: prove
 every Meta lead reached your CRM.
 
 - Browser CSV reconciler: missing / duplicates / junk, WhatsApp queue,

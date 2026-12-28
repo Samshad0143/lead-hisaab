@@ -1,11 +1,14 @@
-# LeadHisaab — har paid lead ka hisaab
+# LeadHisaab — every paid lead, accounted for
 
 **Prove every Meta lead reached your CRM.**
 
+*Hisaab* means "accounts / reckoning" in Hindi — every paid lead
+accounted for.
+
 LeadHisaab (also written Lead Hisab) is a free, open-source **independent
 verification** tool for anyone running Meta/Facebook lead ads in India —
-agencies, real-estate marketers, freelancers. Agency bol rahi hai 100 leads,
-CRM mein 93 hain? LeadHisaab reconciles your Meta leads CSV against your CRM
+agencies, real-estate marketers, freelancers. The agency says 100 leads,
+but the CRM shows 93? LeadHisaab reconciles your Meta leads CSV against your CRM
 CSV and shows exactly which paid leads are **missing**, which are
 **duplicates**, and which are **junk/test** rows — with names, phone numbers
 and a WhatsApp queue for the missing ones.
@@ -23,7 +26,7 @@ sync tool actually delivered every paid lead.
   verdict is never a guess.
 - **Client report built in.** Printable/PDF-ready one-pager plus a
   WhatsApp-ready summary — the proof you send when the client asks
-  "lead mila kya?"
+  "did the leads arrive?"
 - **Landing page auditor.** Paste-HTML first (always works), URL mode second
   with an honest CORS note. Pixel, Lead event, form, phone validation,
   WhatsApp, UTM capture — 12 checks.
@@ -38,7 +41,7 @@ missing/duplicate/junk rows). This is the exact WhatsApp summary the tool
 generates:
 
 ```text
-LeadHisaab — har paid lead ka hisaab
+LeadHisaab — every paid lead, accounted for
 Client: Sample: Gurgaon real estate (invented data)
 Period: Dec 2026
 Meta leads checked: 49 | CRM records: 34
@@ -62,7 +65,7 @@ site. Tap **Try sample demo** to see it work, then drop in your own two CSVs.
    [docs/exporting-meta-leads.md](docs/exporting-meta-leads.md)).
 2. CRM file — export the same date range (see
    [docs/exporting-crm-leads.md](docs/exporting-crm-leads.md)).
-3. **Hisaab milao** → missing / duplicates / junk, CSV downloads, WhatsApp
+3. **Reconcile** → missing / duplicates / junk, CSV downloads, WhatsApp
    queue, client report.
 
 **Headless / in code:** `core.js` is dependency-free and runs in browser and
@@ -93,7 +96,7 @@ skill lets your coding agent run the same checks on local files.
 - **Delivery, not quality.** It cannot judge intent, budget, or whether
   someone will pick up. A matched lead can still be a bad lead; a missing
   lead is money already spent.
-- **Same-period files or the hisaab lies.** If the CRM export covers a
+- **Same-period files or the reconciliation lies.** If the CRM export covers a
   different date range than the Meta export, "missing" may just mean
   "exported wrong". Match the ranges.
 - **Phone is identity.** If a person submitted with two different numbers,
