@@ -73,9 +73,13 @@ check('CSV escaping', core.toCSV(['a'],[['x,"y"']]).includes('"x,""y"""'));
 const coreSrc = fs.readFileSync(path.join(root,'core.js'),'utf8');
 check('core zero network calls', !/(fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon)/.test(coreSrc));
 const indexHtml = fs.readFileSync(path.join(root,'index.html'),'utf8');
-check('web zero external resource loads', !/(src|href)\s*=\s*["']https?:\/\//.test(indexHtml.replace(/href="https:\/\/wa\.me[^"]*"/g,'')) && !/@import|url\(https?:/.test(indexHtml));
+// Only exceptions: user-initiated links (wa.me, GitHub) and the Inter font
+// stylesheet (Google Fonts, system-ui fallback). No data ever leaves the page.
+const scrubExternal = h => h
+  .replace(/href="https:\/\/(wa\.me|github\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)[^"]*"/g,'');
+check('web zero external resource loads (font + user links excepted)', !/(src|href)\s*=\s*["']https?:\/\//.test(scrubExternal(indexHtml)) && !/@import|url\(https?:/.test(indexHtml));
 const guideHtml = fs.readFileSync(path.join(root,'guide.html'),'utf8');
-check('guide zero external resource loads', !/(src|href)\s*=\s*["']https?:\/\//.test(guideHtml));
+check('guide zero external resource loads (font + user links excepted)', !/(src|href)\s*=\s*["']https?:\/\//.test(scrubExternal(guideHtml)));
 
 // ---- Parity: embedded core in index.html behaves identically ----
 const coreStart = indexHtml.indexOf('// LeadHisaab core');

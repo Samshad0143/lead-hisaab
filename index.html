@@ -9,110 +9,257 @@
 <meta property="og:title" content="LeadHisaab — every paid lead, accounted for">
 <meta property="og:description" content="Prove every Meta lead reached your CRM. Free, open source, runs entirely in your browser.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--card:#121c30;--card2:#0f1830;--ink:#eef3ff;--mut:#9fb0cc;--acc:#ffb020;--ok:#2ee6a8;--bad:#ff6b6b;--line:#243355;--r:16px}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2f5e,var(--bg));color:var(--ink);line-height:1.55}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
-header{padding:28px 0 8px}.logo{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}
-h1 .hl{color:var(--acc)} .sub{color:var(--mut);font-size:18px;max-width:640px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
-.pill b{color:var(--ok)}
-.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0}
-h2{margin:0 0 6px;font-size:23px}h3{margin:18px 0 6px}.mut{color:var(--mut)}.small{font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-label{font-weight:700;display:block;margin-bottom:6px}
-input[type=file],input[type=text],input[type=url],textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
-textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:13px}
-button{background:var(--acc);color:#1a1200;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
-button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:active{transform:scale(.99)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
-.stat{background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.stat .n{font-size:30px;font-weight:900}.stat .l{color:var(--mut);font-size:13px}
-.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--acc)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;word-break:break-word}
-a{color:var(--acc)} .row{display:flex;gap:10px;flex-wrap:wrap}.row button{width:auto;flex:1;min-width:150px}
-details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
-.check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.check .ic{font-weight:900}
-footer{color:var(--mut);font-size:14px;margin-top:36px}
-#report{background:#fff;color:#111;border-radius:12px;padding:22px;margin-top:14px}
-#report h3{margin-top:0}#report table td,#report table th{border-color:#ddd}
-@media print{body{background:#fff}.wrap>*{display:none}#reportCard{display:block!important;border:0}#reportCard button,#reportCard h2,#reportCard .mut{display:none}}
+:root{
+  --bg:#FAFAF8;--card:#FFFFFF;--ink:#14161A;--mut:#5C6470;--acc:#3B4FD8;
+  --acc-dark:#2F3FB4;--acc-soft:#EEF0FE;--line:#E7E5E0;--ok:#0E7A55;
+  --bad:#B42318;--warn:#96690A;--r:16px;
+  --shadow:0 1px 2px rgba(20,22,26,.04),0 12px 32px -16px rgba(20,22,26,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--acc-soft)}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.88);
+  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:650;font-size:16px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex:none}
+.nav-links{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav-links a{color:var(--mut);font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-links a.btn-primary{color:#fff}
+.nav-links a.btn-primary:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  padding:10px 20px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;border:1px solid transparent;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:var(--acc-dark);text-decoration:none}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:#D8D5CE;text-decoration:none}
+.btn-small{min-height:38px;padding:7px 16px;font-size:14px;border-radius:10px}
+.btn:active{transform:scale(.985)}
+
+/* Hero */
+.hero{padding:72px 0 40px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+h1{font-size:clamp(34px,5vw,52px);font-weight:650;letter-spacing:-.03em;line-height:1.08;margin:22px 0 18px}
+h1 .hl{color:var(--acc)}
+.sub{color:var(--mut);font-size:17px;line-height:1.65;margin:0;max-width:640px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 18px}
+.hero-note{color:var(--mut);font-size:13.5px;margin:0}
+.trust-row{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.trust-row span{font-size:13.5px;color:var(--mut);display:inline-flex;gap:8px;align-items:center}
+.trust-row b{color:var(--ink);font-weight:600}
+.trust-row svg{flex:none}
+
+/* Cards / tool */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:32px;margin:20px 0;scroll-margin-top:84px}
+.step{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.25;margin:0 0 8px}
+h3{font-size:16px;font-weight:650;letter-spacing:-.01em;margin:22px 0 8px}
+.card p{margin:0 0 14px}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 4px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+input[type=file],input[type=text],input[type=url],textarea{width:100%;background:#FCFCFA;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;min-height:48px}
+input[type=file]{padding:9px 12px;color:var(--mut);font-size:14px}
+input[type=file]::file-selector-button{font:inherit;font-size:14px;font-weight:600;color:var(--acc);
+  background:var(--acc-soft);border:0;border-radius:8px;padding:7px 14px;margin-right:12px;cursor:pointer;min-height:34px}
+input::placeholder,textarea::placeholder{color:#9AA1AD}
+textarea{min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent;background:#fff}
+button{font:inherit}
+.card .btn{margin-top:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:180px}
+.privacy-note{display:flex;gap:9px;align-items:flex-start;color:var(--mut);font-size:13.5px;margin:16px 0 0}
+.privacy-note svg{flex:none;margin-top:3px}
+
+/* Results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:24px 0 8px}
+.stat{background:#FCFCFA;border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center}
+.stat .n{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.stat .l{color:var(--mut);font-size:12.5px;margin-top:3px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+#missingBox,#junkBox,#report{overflow-x:auto}
+table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+tbody tr:last-child td,tr:last-child td{border-bottom:0}
+.check{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.check:last-child{border-bottom:0}
+.check .ic{font-weight:700;flex:none;width:20px;text-align:center}
+
+/* Honest numbers */
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+.number{background:#FCFCFA;border:1px solid var(--line);border-radius:14px;padding:20px}
+.number .n{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.number .l{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px}
+
+/* FAQ + footer */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:15px;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mut);font-weight:500;font-size:18px;flex:none}
+details[open ] summary::after{content:"\2212"}
+details p{color:var(--mut);margin:0 0 16px;max-width:760px}
+footer{color:var(--mut);font-size:14px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;gap:14px 32px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--ink);font-weight:650}
+footer p{margin:0;max-width:640px}
+
+/* Report (printable) */
+#report{background:#fff;color:#14161A;border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:20px}
+#report h3{margin-top:0}
+#report table td,#report table th{border-color:#E7E5E0}
+
+@media(max-width:640px){
+  .wrap{padding:0 16px 56px}.nav{padding:0 16px;gap:16px}
+  .nav-links{gap:16px}.nav-links .hide-mobile{display:none}
+  .hero{padding:44px 0 28px}.sub{font-size:16px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .eyebrow{font-size:10.5px;letter-spacing:.09em;padding:6px 12px}
+  .card{padding:24px 20px}
+  .grid{grid-template-columns:1fr}
+  .numbers{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .row .btn{min-width:100%}
+  .trust-row{gap:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important}
+}
+@media print{
+  body{background:#fff}.site-header{display:none}
+  .wrap>*{display:none}#reportCard{display:block!important;border:0;box-shadow:none;padding:0}
+  #reportCard .btn,#reportCard h2,#reportCard .step,#reportCard .mut{display:none}
+  #report{border:0;padding:0}
+}
 </style>
 <script type="application/ld+json">
 {"@type":"SoftwareApplication","name":"LeadHisaab","alternateName":"Lead Hisab","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Every paid lead, accounted for — prove every Meta lead reached your CRM. Free open-source CSV reconciliation in your browser."}
 </script>
 </head>
-<body><div class="wrap">
-<header>
-<div class="logo">LeadHisaab</div>
-<h1>Every paid lead, <span class="hl">accounted for.</span></h1>
-<p class="sub">Prove every Meta lead reached your CRM. The agency says 100 leads, but the CRM shows 93? Upload both CSVs and see exactly which paid leads are missing, duplicated or junk — with names and WhatsApp links.</p>
-<p class="mut small"><i>Hisaab</i> means &ldquo;accounts / reckoning&rdquo; in Hindi — every paid lead accounted for.</p>
-<div class="pills"><span class="pill"><b>100% browser</b> · nothing uploaded</span><span class="pill">Free &amp; open source (MIT)</span><span class="pill">Works offline</span><span class="pill">Not a CRM · not accounting · independent verification</span></div>
-<p class="mut small">Facebook leads not syncing at all? Start with the <a href="guide.html">fix checklist + free leak check</a>.</p>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 3.5h10M3 8h6.5M3 12.5h10" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="m10.6 9.4 1.4 1.4 2.4-2.7" stroke="#8FA0FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.6 .6)"/></svg></span>LeadHisaab</a>
+    <div class="nav-links">
+      <a class="hide-mobile" href="guide.html">Fix checklist</a>
+      <a href="https://github.com/Samshad0143/lead-hisaab">GitHub</a>
+      <a class="btn btn-primary btn-small" href="#check">Run free check</a>
+    </div>
+  </nav>
 </header>
+<main class="wrap" id="top">
+<section class="hero">
+  <span class="eyebrow"><span class="dot"></span>Free &middot; Open source &middot; Runs in your browser</span>
+  <h1>Every paid lead, <span class="hl">accounted for.</span></h1>
+  <p class="sub">Prove every Meta lead reached your CRM. The agency says 100 leads, but the CRM shows 93? Upload both CSVs and see exactly which paid leads are missing, duplicated or junk &mdash; with names and WhatsApp links.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#check">Reconcile my leads</a>
+    <a class="btn btn-ghost" href="guide.html">Leads not syncing? Fix checklist</a>
+  </div>
+  <p class="hero-note"><i>Hisaab</i> means &ldquo;accounts / reckoning&rdquo; in Hindi &mdash; every paid lead accounted for. Not a CRM, not accounting: independent verification.</p>
+  <div class="trust-row">
+    <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#0E7A55" stroke-width="1.4"/><path d="M5.2 8.2 7.1 10 10.8 6" stroke="#0E7A55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>100% browser</b> &middot; nothing uploaded</span></span>
+    <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#0E7A55" stroke-width="1.4"/><path d="M5.2 8.2 7.1 10 10.8 6" stroke="#0E7A55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Free &amp; open source (MIT)</span></span>
+    <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#0E7A55" stroke-width="1.4"/><path d="M5.2 8.2 7.1 10 10.8 6" stroke="#0E7A55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Works offline</span></span>
+  </div>
+</section>
 
 <section class="card" id="check">
-<h2>1 · Reconcile — Meta vs CRM</h2>
+<p class="step">Step 01 &mdash; Reconcile</p>
+<h2>Meta vs CRM, side by side</h2>
 <p class="mut">Meta file: Leads Center / Ads Manager lead export. CRM file: any CRM export with a phone/mobile column. Matching is by normalised Indian mobile number only — names never merge two people.</p>
 <div class="grid">
 <div><label for="metaFile">Meta leads CSV</label><input type="file" id="metaFile" accept=".csv,text/csv"></div>
 <div><label for="crmFile">CRM leads CSV</label><input type="file" id="crmFile" accept=".csv,text/csv"></div>
 </div>
-<button id="runBtn">Reconcile →</button>
-<button class="sec" id="demoBtn">▶ Try sample demo (invented data)</button>
-<p class="small mut" id="fileNote">Your files never leave this device. This page makes no network calls with your data — disconnect Wi-Fi and it still works.</p>
+<div class="row">
+<button class="btn btn-primary" id="runBtn">Reconcile leads</button>
+<button class="btn btn-ghost" id="demoBtn">Try sample demo (invented data)</button>
+</div>
+<p class="privacy-note" id="fileNote"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" stroke="#5C6470" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="#5C6470" stroke-width="1.4"/></svg><span>Your files never leave this device. This page makes no network calls with your data — disconnect Wi-Fi and it still works.</span></p>
 <div id="results" hidden>
 <div class="stats" id="stats"></div>
 <div id="missingBox"></div>
 <div id="junkBox"></div>
 <div class="row">
-<button class="sec" id="dlMissing">⬇ Missing CSV</button>
-<button class="sec" id="dlDup">⬇ Duplicates CSV</button>
-<button class="sec" id="dlJunk">⬇ Junk CSV</button>
+<button class="btn btn-ghost" id="dlMissing">Download missing CSV</button>
+<button class="btn btn-ghost" id="dlDup">Download duplicates CSV</button>
+<button class="btn btn-ghost" id="dlJunk">Download junk CSV</button>
 </div>
 </div>
 </section>
 
 <section class="card" id="reportCard">
-<h2>2 · Client report — proof for the client</h2>
+<p class="step">Step 02 &mdash; Client report</p>
+<h2>Proof you can send the client</h2>
 <p class="mut">Run the check above, add client + period, then print/save as PDF or copy the WhatsApp-ready summary. This is the one page you send when the client asks “did the leads arrive?”</p>
 <div class="grid">
 <div><label for="clientName">Client / project name</label><input type="text" id="clientName" placeholder="e.g. Skyline Residences, Gurgaon"></div>
 <div><label for="period">Period</label><input type="text" id="period" placeholder="e.g. 1–27 Dec 2026"></div>
 </div>
-<button id="reportBtn">Build report</button>
+<button class="btn btn-primary" id="reportBtn">Build report</button>
 <div id="report" hidden></div>
 <div class="row">
-<button class="sec" id="copyWa">📋 Copy WhatsApp summary</button>
-<button class="sec" id="printBtn">🖨 Print / save PDF</button>
+<button class="btn btn-ghost" id="copyWa">Copy WhatsApp summary</button>
+<button class="btn btn-ghost" id="printBtn">Print / save PDF</button>
 </div>
 <p class="small mut" id="copyNote"></p>
 </section>
 
 <section class="card">
-<h2>3 · Landing page audit</h2>
+<p class="step">Step 03 &mdash; Landing page audit</p>
+<h2>Check the page the leads land on</h2>
 <p class="mut"><b>Paste HTML (recommended):</b> open your landing page → View Source → copy all → paste here. Pixel, Lead event, form, phone validation, WhatsApp, UTM capture — 12 checks.</p>
 <label for="htmlPaste">Landing page HTML</label>
 <textarea id="htmlPaste" placeholder="Paste page source here…"></textarea>
-<button id="auditBtn">Run audit</button>
+<button class="btn btn-primary" id="auditBtn">Run audit</button>
 <h3>Or try a URL</h3>
 <p class="mut small">Honest note: most sites block other pages from reading them (CORS), so URL mode often fails even when the page is fine. If it fails, use paste-HTML above — that always works.</p>
 <label for="urlInput">Landing page URL</label>
 <input type="url" id="urlInput" placeholder="https://your-landing-page.in">
-<button class="sec" id="urlBtn">Fetch &amp; audit URL</button>
+<button class="btn btn-ghost" id="urlBtn">Fetch &amp; audit URL</button>
 <div id="auditOut"></div>
 </section>
 
 <section class="card">
+<p class="step">Why it matters</p>
 <h2>Honest numbers, from day one</h2>
 <p>Most Meta leads are real people. In one published analysis of 1,655 Delhi NCR real-estate Instant Form leads, junk-looking names were ~1% and repeat submissions ~4% — not the “70–85% junk” some vendors claim. LeadHisaab flags that small slice, but its real job is the expensive one: paid leads that never reached the CRM at all, which Meta deletes after 90 days.</p>
-<p class="mut">It cannot judge lead quality, intent, or whether someone will pick up the phone. It proves delivery — nothing more, nothing less.</p>
+<div class="numbers">
+<div class="number"><div class="n">1,655</div><div class="l">Delhi NCR real-estate Instant Form leads in one published analysis</div></div>
+<div class="number"><div class="n">~1%</div><div class="l">junk-looking names &mdash; not the &ldquo;70&ndash;85% junk&rdquo; some vendors claim</div></div>
+<div class="number"><div class="n">90 days</div><div class="l">before Meta deletes undownloaded leads &mdash; the missing ones included</div></div>
+</div>
+<p class="mut" style="margin-top:18px">It cannot judge lead quality, intent, or whether someone will pick up the phone. It proves delivery — nothing more, nothing less.</p>
 </section>
 
 <section class="card">
+<p class="step">Questions</p>
 <h2>FAQ</h2>
 <details><summary>Is my lead data uploaded anywhere?</summary><p>No. Everything runs in this page on your device. There is no server, no account, no analytics in the tool. Save this page and use it offline.</p></details>
 <details><summary>Which Meta CSV should I download?</summary><p>Leads Center export gives you the actual lead rows (name, phone, form answers — note custom-question answers can be dropped in some exports). Ads Manager shows counts, not people. For reconciliation, you need rows: Leads Center → your form → Download. Meta deletes leads after 90 days, so export monthly.</p></details>
@@ -123,9 +270,10 @@ footer{color:var(--mut);font-size:14px;margin-top:36px}
 </section>
 
 <footer>
-<p><b>LeadHisaab — every paid lead, accounted for.</b> Free &amp; open source under MIT, by Sam. Found a case it gets wrong? Open an issue or send a pull request.</p>
+<p><b>LeadHisaab</b> &mdash; every paid lead, accounted for. Free &amp; open source under MIT, by Sam.</p>
+<p>Found a case it gets wrong? <a href="https://github.com/Samshad0143/lead-hisaab">Open an issue or send a pull request</a> &middot; <a href="guide.html">Fix checklist</a></p>
 </footer>
-</div>
+</main>
 
 <script>
 // LeadHisaab core — every paid lead, accounted for. Independent verification:

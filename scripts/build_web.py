@@ -27,9 +27,14 @@ def main() -> int:
     html = (template.replace("/*__CORE_JS__*/", core)
                     .replace("__SAMPLE_META__", json.dumps(meta))
                     .replace("__SAMPLE_CRM__", json.dumps(crm)))
-    # Self-contained guarantee: no external resources are loaded.
-    # (wa.me links and the URL placeholder are user-initiated, not loads.)
-    scrubbed = html.replace('href="https://wa.me', 'href="wa-me')
+    # Self-contained guarantee: no external resources are loaded, except the
+    # Inter font stylesheet (Google Fonts; system-ui fallback keeps the tool
+    # fully usable offline). No lead data is ever sent anywhere.
+    # (wa.me / GitHub links and the URL placeholder are user-initiated, not loads.)
+    scrubbed = (html.replace('href="https://wa.me', 'href="wa-me')
+                    .replace('href="https://github.com', 'href="github')
+                    .replace('href="https://fonts.googleapis.com', 'href="fonts-css')
+                    .replace('href="https://fonts.gstatic.com', 'href="fonts-files'))
     for bad in ('src="http', "src='http", 'href="http', "href='http",
                 "@import", "url(http"):
         if bad in scrubbed:
